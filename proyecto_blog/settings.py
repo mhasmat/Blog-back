@@ -29,7 +29,9 @@ SECRET_KEY = 'django-insecure-!vd$+g@x#ol#isf1k)ao01a#y=d719c32(d@7ajziv*s6_h2tc
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = [
+  'blog-back-wqdt.onrender.com'
+]
 
 # Application definition
 INSTALLED_APPS = [
