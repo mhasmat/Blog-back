@@ -10,6 +10,8 @@ For the full list of settings and their values, see
 https://docs.djangoproject.com/en/5.2/ref/settings/
 """
 import os
+from dotenv import load_dotenv
+load_dotenv()  # Carga las variables del archivo .env
 from pathlib import Path
 from corsheaders.defaults import default_headers
 from datetime import timedelta
@@ -193,8 +195,8 @@ REST_USE_JWT = True
 SOCIALACCOUNT_PROVIDERS = {
     'google': {
         'APP': {
-            'client_id': '970961134803-2bkled5l7qph74n82dtng005piinkoss.apps.googleusercontent.com',
-            'secret': 'secreto borrado',
+            'client_id': os.environ.get('GOOGLE_CLIENT_ID', ''),
+            'secret': os.environ.get('GOOGLE_SECRET', ''),
             'key': ''
         }
     }
