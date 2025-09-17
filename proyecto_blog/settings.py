@@ -30,7 +30,8 @@ SECRET_KEY = 'django-insecure-!vd$+g@x#ol#isf1k)ao01a#y=d719c32(d@7ajziv*s6_h2tc
 DEBUG = True
 
 ALLOWED_HOSTS = [
-  'blog-back-wqdt.onrender.com'
+  '127.0.0.1',
+  'blog-back-wqdt.onrender.com',
 ]
 
 # Application definition
@@ -48,6 +49,8 @@ INSTALLED_APPS = [
     'blog',
     'usuarios',
     'posts',
+    'notifications',
+    'documentos',
 ]
 
 MIDDLEWARE = [
@@ -180,6 +183,7 @@ INSTALLED_APPS += [
     'rest_framework.authtoken',
     'dj_rest_auth',
     'dj_rest_auth.registration',
+    'django_celery_results',
 ]
 
 SITE_ID = 1
@@ -204,7 +208,9 @@ SOCIALACCOUNT_PROVIDERS = {
     }
 }
 
-GOOGLE_CLIENT_ID = "970961134803-2bkled5l7qph74n82dtng005piinkoss.apps.googleusercontent.com"
-
 # Configuración de email para desarrollo
 EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
+
+# Celery + Redis
+CELERY_BROKER_URL = os.getenv("CELERY_BROKER_URL")
+CELERY_RESULT_BACKEND = os.getenv("CELERY_RESULT_BACKEND")
